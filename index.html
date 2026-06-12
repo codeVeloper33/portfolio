@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>code√eloper · Build. Verify. Deliver.</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 30%, #0a0c12, #010101);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #edeff5;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom neon glow variables */
+    :root {
+      --glow-cyan: 0 0 8px rgba(0, 255, 255, 0.6), 0 0 20px rgba(0, 210, 255, 0.4);
+      --glow-purple: 0 0 10px rgba(170, 90, 255, 0.7), 0 0 25px rgba(140, 70, 255, 0.5);
+      --glow-pink: 0 0 8px rgba(255, 80, 180, 0.5);
+      --card-bg: rgba(18, 22, 35, 0.65);
+      --border-glow: 1px solid rgba(0, 255, 255, 0.25);
+    }
+
+    /* glassmorphism + glow container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* navigation — standard but with fine glow */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      padding: 1rem 2rem;
+      background: rgba(8, 10, 20, 0.6);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 0 0 2rem 2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #eef5ff;
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: all 0.2s ease;
+      font-size: 1.05rem;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: #9effff;
+      text-shadow: 0 0 6px cyan;
+      border-bottom-color: #0ff;
+      transform: translateY(-1px);
+    }
+
+    /* buttons & glow */
+    .btn {
+      display: inline-block;
+      background: rgba(0, 210, 255, 0.12);
+      border: 1px solid rgba(0, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 0.75rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #ccf4ff;
+      text-decoration: none;
+      transition: 0.25s;
+      box-shadow: 0 0 6px rgba(0, 255, 255, 0.2);
+    }
+
+    .btn:hover {
+      background: rgba(0, 210, 255, 0.25);
+      box-shadow: 0 0 16px cyan, 0 0 6px cyan;
+      border-color: #0ff;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    /* sections spacing */
+    section {
+      margin: 5rem 0;
+      scroll-margin-top: 5rem;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #ffffff, #aaffff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+      letter-spacing: -0.5px;
+      border-left: 4px solid cyan;
+      padding-left: 1.2rem;
+      text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+    }
+
+    /* Hero area */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 0 1.5rem;
+    }
+
+    .glow-name {
+      font-size: 4rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #ffffff, #88f0ff, #c084fc);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 12px rgba(0, 255, 255, 0.5);
+      margin-bottom: 0.5rem;
+      letter-spacing: -1px;
+    }
+
+    .real-name {
+      font-size: 1.5rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, #d9e2ff, #b0c4ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-top: 0.25rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    .codename-badge {
+      display: inline-block;
+      background: rgba(0, 210, 255, 0.12);
+      backdrop-filter: blur(4px);
+      border: 1px solid cyan;
+      border-radius: 60px;
+      padding: 0.3rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #9effff;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 6px rgba(0,255,255,0.3);
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+      color: #bfd9ff;
+      border-bottom: 1px dashed rgba(0, 255, 255, 0.4);
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      margin: 1rem auto;
+      color: #cbd5ff;
+    }
+
+    /* contact highlight number + real identity */
+    .identity-highlight {
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 2rem;
+      padding: 0.2rem 0.8rem;
+      font-family: monospace;
+      letter-spacing: 0.5px;
+    }
+
+    /* project cards grid — standard yet glowing */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.6rem;
+      border: var(--border-glow);
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 255, 255, 0.8);
+      box-shadow: 0 0 22px rgba(0, 210, 255, 0.4), 0 12px 24px -8px black;
+    }
+
+    .project-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(145deg, #f0f9ff, #b9f3ff);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .project-desc {
+      color: #bdc7f0;
+      margin: 0.8rem 0;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+
+    .tech {
+      font-size: 0.7rem;
+      background: rgba(0, 255, 255, 0.12);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      border: 0.5px solid cyan;
+      letter-spacing: 0.3px;
+    }
+
+    .project-link {
+      color: #6efff0;
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .project-link:hover {
+      text-shadow: 0 0 5px cyan;
+      gap: 10px;
+    }
+
+    /* about section: skill pills + real info */
+    .about-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: var(--border-glow);
+    }
+
+    .about-text {
+      flex: 2;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+
+    .skill-pill {
+      background: rgba(120, 80, 255, 0.2);
+      border: 0.5px solid #a57cff;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .skill-pill:hover {
+      background: rgba(0, 255, 255, 0.25);
+      box-shadow: 0 0 8px cyan;
+      border-color: cyan;
+    }
+
+    /* contact area + socials + phone & name emphasis */
+    .contact-card {
+      background: rgba(10, 14, 28, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 18px rgba(0, 200, 255, 0.1);
+    }
+
+    .detail-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 1.2rem 0;
+      font-size: 1rem;
+    }
+
+    .detail-item {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 0.5rem 1.2rem;
+      border-radius: 60px;
+      border-left: 2px solid cyan;
+      border-right: 2px solid rgba(0, 255, 255, 0.3);
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    .detail-item span {
+      color: #adf0ff;
+      margin-right: 8px;
+    }
+
+    .detail-item a {
+      color: #ffffff;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .detail-item a:hover {
+      text-shadow: 0 0 6px cyan;
+      color: cyan;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 1.8rem 0;
+    }
+
+    .social-icon {
+      background: rgba(30, 40, 60, 0.6);
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+      text-decoration: none;
+      color: #eef;
+      font-weight: 500;
+      border: 1px solid rgba(0, 255, 255, 0.4);
+      transition: 0.2s;
+    }
+
+    .social-icon:hover {
+      background: rgba(0, 210, 255, 0.2);
+      box-shadow: 0 0 14px cyan;
+      border-color: cyan;
+      color: white;
+    }
+
+    .contact-email {
+      font-size: 1.1rem;
+      background: rgba(0, 0, 0, 0.4);
+      display: inline-block;
+      padding: 0.4rem 1.5rem;
+      border-radius: 40px;
+      border: 1px dashed cyan;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(0, 255, 255, 0.2);
+      color: #8d9ee0;
+      font-size: 0.85rem;
+    }
+
+    /* responsive fine-tune */
+    @media (max-width: 700px) {
+      .glow-name {
+        font-size: 2.5rem;
+      }
+      .real-name {
+        font-size: 1.2rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      nav {
+        gap: 1.4rem;
+      }
+      .container {
+        padding: 1rem;
+      }
+      .detail-item {
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">⌂ HOME</a>
+  <a href="#projects">✦ PROJECTS</a>
+  <a href="#about">⍟ ABOUT</a>
+  <a href="#contact">✉ CONTACT</a>
+</nav>
+
+<main class="container">
+  <!-- HERO section: codename + real identity -->
+  <section id="home">
+    <div class="hero">
+      <div class="glow-name">code√eloper</div>
+      <div class="real-name">Build. Verify. Deliver.</div>
+      <div class="codename-badge">⌨️ codename: code√eloper</div>
+      <div class="tagline">full-stack alchemist · creative coder · glowing futurist</div>
+      <p class="hero-desc">
+        Pushing radiant code into reality — merging innovation, neon aesthetics, and robust logic. 
+        I turn ideas into immersive digital experiences.
+      </p>
+      <a href="#contact" class="btn">📞 Connect with me →</a>
+    </div>
+  </section>
+
+  <!-- PROJECTS section: standard + glowing examples -->
+  <section id="projects">
+    <h2 class="section-title">✦ radiant projects</h2>
+    <div class="projects-grid">
+      
+      <div class="project-card">
+    <div class="project-title">✅ Verified Scholar</div>
+    <div class="project-desc">
+        Nigeria's most trusted exam answers hub. Provides 100% verified WAEC, NECO & NABTEB solutions via WhatsApp, 
+        delivered 6–9 hours before exams. Features secure subscriber portal and multi-subject coverage.
+    </div>
+    <div class="tech-stack">
+        <span class="tech">HTML/CSS</span>
+        <span class="tech">JavaScript</span>
+        <span class="tech">GitHub Pages</span>
+        <span class="tech">Google sheet database</span>
+    </div>
+    <a href="https://codeveloper33.github.io/Verified-Scholar/" target="_blank" rel="noopener noreferrer" class="project-link">
+        🔗 Live Project →
+    </a>
+</div>
+      <!-- project 3 -->
+      <div class="project-card">
+    <div class="project-title">⚡ EduNaija AI · Physics Tutor</div>
+    <div class="project-desc">
+        An AI-powered tutor that answers ONLY SSCE Physics questions exactly like the Hidden Facts textbook. 
+        Covers Ohm's Law, wave types, Newton's Laws, radioactivity, and more. Built for Nigerian students.
+    </div>
+    <div class="tech-stack">
+        <span class="tech">JavaScript</span>
+        <span class="tech">AI Prompts</span>
+        <span class="tech">GitHub Pages</span>
+        <span class="tech">SSCE Syllabus</span>
+    </div>
+    <a href="https://codeveloper33.github.io/codeVeloper/" target="_blank" rel="noopener noreferrer" class="project-link">
+        🤖 Try Physics Tutor →
+    </a>
+</div>
+     <div class="project-card">
+    <div class="project-title">📡 Expo Express · Verified Answers Hub</div>
+    <div class="project-desc">
+        Nigeria's trusted WAEC, NECO & NABTEB expo platform. Delivers 100% verified exam answers (OBJ + Theory) 
+        6–9 hours before papers via WhatsApp. Features AI Tutor for questions, subscriber portal, and 30+ subjects.
+    </div>
+    <div class="tech-stack">
+        <span class="tech">HTML/CSS/JS</span>
+        <span class="tech">WhatsApp API</span>
+        <span class="tech">AI Chatbot</span>
+        <span class="tech">GitHub Pages</span>
+    </div>
+    <a href="https://babalolasnr2.github.io/codeVeloper/home.html" target="_blank" rel="noopener noreferrer" class="project-link">
+        🚀 View Expo Express →
+    </a>
+</div>
+    </div>
+  </section>
+
+  <!-- ABOUT section: real name & codename context -->
+  <section id="about">
+    <h2 class="section-title">⍟ about Babalola Ezekiel</h2>
+    <div class="about-flex">
+      <div class="about-text">
+        <p style="margin-bottom: 1rem;">Hey! I'm <strong style="color:#9effff;">Babalola Ezekiel</strong> (aka <strong style="color:#c084fc;">code√eloper</strong>), a passionate developer with a deep love for futuristic UI and flawless engineering. Over the past years, I've built digital solutions for startups, creators, and agencies — blending high-performance backend with breathtaking frontend.</p>
+        <p>My signature approach: <strong style="color:#9effff;">"glowing, fine, and functional"</strong>. I believe code should be both powerful and beautiful.</p>
+        <div class="skill-list">
+          <span class="skill-pill">TypeScript</span>
+          <span class="skill-pill">React / Next</span>
+          <span class="skill-pill">Node.js</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">Tailwind / CSS3</span>
+          <span class="skill-pill">Three.js</span>
+          <span class="skill-pill">Figma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT + personal link + PHONE + REAL NAME + NUMBER -->
+  <section id="contact">
+    <h2 class="section-title">✉ contact & direct links</h2>
+    <div class="contact-card">
+      <p style="margin-bottom: 1rem; font-size: 1.1rem;">📡 let's craft something radiant — reach out directly</p>
+      
+      <!-- Visible real identity + number block (exactly as required) -->
+      <div class="detail-row">
+        <div class="detail-item"><span>🧑‍💻 real name:</span> Babalola Ezekiel</div>
+        <div class="detail-item"><span>📞 phone / WhatsApp:</span> <a href="tel:+2347041344892">07041344892</a></div>
+        <div class="detail-item"><span>⚡ codename:</span> code√eloper</div>
+      </div>
+      
+      <div class="contact-email">
+        ✉️ ezekiel@codeveloler.dev
+      </div>
+      
+      <!-- extra backup: show number again in a subtle glowing way -->
+      <div style="margin: 0.8rem auto 0.2rem; font-size: 0.9rem; background: rgba(0,255,255,0.05); width: fit-content; padding: 0.2rem 1rem; border-radius: 60px;">
+        📱 direct line: <strong style="color:#b3ffff;">07041344892</strong> (available for calls & projects)
+      </div>
+      
+      <div class="social-links">
+        <a href="https://wa.me/2347041344892?text=Hello%20code√eloper,%20I%20need%20help%20with%20a%20project" class="social-icon"> WhatsApp</a>
+        <a href="https://www.tiktok.com/@app.route" class="social-icon">Tiktok</a>
+      </div>
+      
+      <p style="margin-top: 1.5rem; font-size: 0.95rem;">⭐ personal link hub: <strong style="color:#7efff0;">https://codeveloper33.github.io/portfolio/</strong> ⭐</p>
+      <p style="margin-top: 0.6rem; font-size: 0.85rem; opacity: 0.8;">✨ standard portfolio • glowing & fine • reach me anytime ✨</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Babalola Ezekiel (code√eloper) — radiant portfolio • built with glowing intentions & standard excellence</p>
+  <p style="margin-top: 0.5rem;">✦  official contact: 07041344892 | code name: code√eloper  ✦</p>
+</footer>
+
+<!-- subtle interactive script: copy phone hint, but just for elegance -->
+<script>
+  (function() {
+    console.log("%c✨ code√eloper | Babalola Ezekiel — glowing portfolio ready ✨", "color: #0ff; font-size: 14px; font-weight: bold;");
+    console.log("%c📞 Phone: 07041344892 | Real name + codename displayed prominently", "color: #b5aaff;");
+    // optional subtle effect for phone number readability 
+    const phoneElement = document.querySelector('a[href="tel:+2347041344892"]');
+    if(phoneElement) {
+      phoneElement.addEventListener('click', (e) => {
+        console.log("📱 contact clicked: Babalola Ezekiel, number 07041344892");
+      });
+    }
+  })();
+</script>
+</body>
+</html>
